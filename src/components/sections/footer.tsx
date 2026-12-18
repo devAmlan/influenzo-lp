@@ -2,6 +2,7 @@ import { ArrowUp } from 'lucide-react'
 import { FadeIn } from '@/components/shared/fade-in'
 import { SocialIcon } from '@/components/shared/social-icon'
 import type { SocialIconName } from '@/components/shared/social-icon'
+import { CONTACT_EMAIL_HREF, INSTAGRAM_URL, LINKEDIN_URL } from '@/lib/contact'
 
 interface SocialLink {
   label: string
@@ -10,9 +11,8 @@ interface SocialLink {
 }
 
 const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'Instagram', href: '#', icon: 'instagram' },
-  { label: 'LinkedIn', href: '#', icon: 'linkedin' },
-  { label: 'YouTube', href: '#', icon: 'youtube' },
+  { label: 'Instagram', href: INSTAGRAM_URL, icon: 'instagram' },
+  { label: 'LinkedIn', href: LINKEDIN_URL, icon: 'linkedin' },
 ]
 
 const FOOTER_LINKS = [
@@ -21,7 +21,7 @@ const FOOTER_LINKS = [
   { label: 'For Brands', href: '#for-brands' },
   { label: 'For Creators', href: '#for-creators' },
   { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: CONTACT_EMAIL_HREF },
 ] as const
 
 export function Footer() {
@@ -51,6 +51,7 @@ export function Footer() {
               <li key={social.label}>
                 <a
                   href={social.href}
+                  {...(social.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
                   className="group flex items-center gap-3 rounded-2xl bg-surface-alt/70 py-2 pr-2 pl-5 text-sm shadow-sm ring-1 ring-border transition-transform hover:-translate-y-0.5 md:text-base"
                 >
                   {social.label}

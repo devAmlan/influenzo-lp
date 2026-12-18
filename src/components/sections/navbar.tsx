@@ -2,8 +2,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Logo } from '@/components/shared/logo'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import { useScrolled } from '@/hooks/use-scrolled'
+import { CONTACT_EMAIL_HREF } from '@/lib/contact'
 import { cn } from '@/lib/utils'
 
 const NAV_LINKS = [
@@ -11,7 +12,7 @@ const NAV_LINKS = [
   { label: 'For Creators', href: '#for-creators' },
   { label: 'Our Services', href: '#services' },
   { label: 'About Us', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: CONTACT_EMAIL_HREF },
 ] as const
 
 export function Navbar() {
@@ -59,9 +60,15 @@ export function Navbar() {
 
             <div className="flex items-center gap-2">
               {/* below lg the button lives at the bottom of the mobile menu */}
-              <Button className="hidden h-12 rounded-xl px-5 text-sm shadow-lg shadow-primary/30 lg:inline-flex">
+              <a
+                href={CONTACT_EMAIL_HREF}
+                className={cn(
+                  buttonVariants(),
+                  'hidden h-12 rounded-xl px-5 text-sm shadow-lg shadow-primary/30 lg:inline-flex',
+                )}
+              >
                 Book a Call
-              </Button>
+              </a>
               <button
                 type="button"
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -95,12 +102,16 @@ export function Navbar() {
                       {link.label}
                     </a>
                   ))}
-                  <Button
+                  <a
+                    href={CONTACT_EMAIL_HREF}
                     onClick={() => setMenuOpen(false)}
-                    className="mt-3 mb-1 h-12 w-full rounded-xl text-sm shadow-lg shadow-primary/30"
+                    className={cn(
+                      buttonVariants(),
+                      'mt-3 mb-1 h-12 w-full rounded-xl text-sm shadow-lg shadow-primary/30',
+                    )}
                   >
                     Book a Call
-                  </Button>
+                  </a>
                 </motion.nav>
               )}
             </AnimatePresence>

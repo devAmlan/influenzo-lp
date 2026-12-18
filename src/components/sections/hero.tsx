@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import { SplitText } from '@/components/shared/split-text'
 import { StarBorder } from '@/components/shared/star-border'
+import { CONTACT_EMAIL_HREF } from '@/lib/contact'
 
 const HEADING_LINES = ['Connecting creators, brands', 'and opportunities that matter.'] as const
 
@@ -29,6 +30,7 @@ export function Hero() {
 
       <motion.div {...fadeUp(1.15)} className="mt-8 md:mt-10">
         <StarBorder
+          href={CONTACT_EMAIL_HREF}
           duration={4}
           trailLength={0.3}
           thickness={1}

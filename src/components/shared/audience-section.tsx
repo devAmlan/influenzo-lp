@@ -1,7 +1,8 @@
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from '@/components/shared/section-heading'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
+import { CONTACT_EMAIL_HREF } from '@/lib/contact'
 import { cn } from '@/lib/utils'
 
 interface AudienceBenefit {
@@ -72,16 +73,17 @@ export function AudienceSection({
               </span>
               <p className="mt-6 text-2xl font-medium tracking-[-0.04em] sm:text-3xl">{panelText}</p>
             </div>
-            <Button
-              variant={isViolet ? 'ghost' : 'default'}
+            <a
+              href={CONTACT_EMAIL_HREF}
               className={cn(
+                buttonVariants({ variant: isViolet ? 'ghost' : 'default' }),
                 'relative h-12 w-fit rounded-xl px-6 text-sm',
                 isViolet && 'bg-ink text-white shadow-lg shadow-ink/30 hover:bg-ink/85 hover:text-white',
               )}
             >
               {ctaLabel}
               <ArrowUpRight aria-hidden="true" />
-            </Button>
+            </a>
           </motion.div>
 
           <ul className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:col-span-3">

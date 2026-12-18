@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type { ButtonHTMLAttributes, CSSProperties } from 'react'
+import type { AnchorHTMLAttributes, CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 
 export type StarTheme = 'dark' | 'light'
@@ -204,7 +204,7 @@ const project = (shape: Shape, px: number, py: number): number => {
 };
 
 
-export interface StarBorderProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {
+export interface StarBorderProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'color'> {
   /** Colour of the travelling light (any CSS colour). Defaults to the theme's light colour. */
   color?: string
   trailColor?: string
@@ -228,7 +228,7 @@ export interface StarBorderProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
 }
 
 /**
- * A twinkling star that travels the exact outline of the button, trailing light.
+ * A twinkling star that travels the exact outline of the link, trailing light.
  * Ported from the React Bits "Star Border" component (canvas based).
  */
 export function StarBorder({
@@ -253,7 +253,7 @@ export function StarBorder({
   borderColor,
   ...rest
 }: StarBorderProps) {
-  const rootRef = useRef<HTMLButtonElement>(null)
+  const rootRef = useRef<HTMLAnchorElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wakeRef = useRef<(() => void) | null>(null)
   const palette = THEMES[theme]
@@ -667,15 +667,14 @@ export function StarBorder({
   } as CSSProperties
 
   return (
-    <button
+    <a
       ref={rootRef}
-      type="button"
       className={cn('star-border', className)}
       style={{ ...cssVars, ...style }}
       {...rest}
     >
       <canvas ref={canvasRef} className="star-border__light" aria-hidden="true" />
       {children}
-    </button>
+    </a>
   )
 }
